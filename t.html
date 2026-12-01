@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- © 2026 Ran Shlomi. All rights reserved. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קפסולת הזמן של אופק</title>
+<style>
+html,body{margin:0;height:100%;background:#1B1446;color:#FFF4E6;font-family:Arial,"Segoe UI",sans-serif}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
+.box{position:relative;width:auto;height:calc(100vh - 170px);max-width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+video{cursor:pointer;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:30px;padding:12px 22px;font-size:17px;font-weight:bold;font-family:inherit;cursor:pointer}
+#snd{background:#FFD23F;color:#1B1446}
+#fs{background:#FFF4E6;color:#1B1446}
+h1{margin:0;font-size:22px;color:#FFD23F}
+.hint{margin:0;font-size:14px;opacity:.8}
+.c{margin:0;font-size:12px;opacity:.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>קפסולת הזמן של אופק</h1>
+<div class="box"><video id="v" src="teachers.mp4?v=1" autoplay muted playsinline loop preload="auto"></video></div>
+<div class="btns">
+<button id="snd" type="button">🔊 הפעלת צליל</button>
+<button id="fs" type="button">⛶ מסך מלא</button>
+</div>
+<p class="hint">נגיעה בסרטון פותחת אותו במסך מלא עם צליל</p>
+<p class="c">© 2026 Ran Shlomi. כל הזכויות שמורות.</p>
+</div>
+<script>
+const v=document.getElementById('v');
+document.getElementById('snd').onclick=function(){v.muted=false;v.currentTime=0;v.play();this.remove();};
+async function goFull(){
+  try{
+    if(v.requestFullscreen){await v.requestFullscreen();}
+    else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+  }catch(e){}
+  v.muted=false;v.play();var s=document.getElementById('snd');if(s)s.remove();
+}
+document.getElementById('fs').onclick=goFull;
+v.onclick=goFull;
+</script>
+</body>
+</html>
