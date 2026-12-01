@@ -8,25 +8,40 @@
 <style>
 html,body{margin:0;height:100%;background:#1B1446;color:#FFF4E6;font-family:Arial,"Segoe UI",sans-serif}
 .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
-.box{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-video{width:100%;height:100%;object-fit:cover;display:block}
-#snd{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);border:0;border-radius:30px;padding:14px 24px;font-size:18px;font-weight:bold;background:#FFD23F;color:#1B1446;font-family:inherit}
+.box{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;max-height:calc(100vh - 150px);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:30px;padding:12px 22px;font-size:17px;font-weight:bold;font-family:inherit;cursor:pointer}
+#snd{background:#FFD23F;color:#1B1446}
+#fs{background:#FFF4E6;color:#1B1446}
 h1{margin:0;font-size:22px;color:#FFD23F}
-p{margin:0;font-size:12px;opacity:.6}
+.hint{margin:0;font-size:14px;opacity:.8}
+.c{margin:0;font-size:12px;opacity:.6}
+@media (orientation:landscape) and (max-height:500px){h1,.hint{display:none}.box{max-height:calc(100vh - 80px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>קפסולת הזמן של אופק</h1>
-<div class="box">
-<video id="v" src="capsule.mp4" autoplay muted playsinline loop></video>
-<button id="snd" type="button">הפעלת צליל</button>
+<div class="box"><video id="v" src="capsule.mp4?v=3" autoplay muted playsinline loop preload="auto"></video></div>
+<div class="btns">
+<button id="snd" type="button">🔊 הפעלת צליל</button>
+<button id="fs" type="button">⛶ מסך מלא</button>
 </div>
-<p>© 2026 Ran Shlomi. כל הזכויות שמורות.</p>
+<p class="hint">כדאי לסובב את הטלפון לרוחב</p>
+<p class="c">© 2026 Ran Shlomi. כל הזכויות שמורות.</p>
 </div>
 <script>
-const v=document.getElementById('v'), b=document.getElementById('snd');
-b.onclick=()=>{v.muted=false;v.currentTime=0;v.play();b.remove();};
+const v=document.getElementById('v');
+document.getElementById('snd').onclick=function(){v.muted=false;v.currentTime=0;v.play();this.remove();};
+document.getElementById('fs').onclick=async function(){
+  try{
+    if(v.requestFullscreen){await v.requestFullscreen();}
+    else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+    if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});}
+  }catch(e){}
+  v.muted=false;v.play();
+};
 </script>
 </body>
 </html>
